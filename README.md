@@ -2,9 +2,11 @@
 
 # 🛒 Olist E-Commerce Sales & Customer Analytics
 
-**An interactive Excel dashboard that turns raw e-commerce data into actionable business insights.**
+**End-to-end e-commerce analytics using SQL, Microsoft Excel, and Power BI to turn raw data into actionable business insights.**
 
+![SQL](https://img.shields.io/badge/Tool-SQL-4479A1?logo=mysql&logoColor=white)
 ![Microsoft Excel](https://img.shields.io/badge/Tool-Microsoft%20Excel-217346?logo=microsoft-excel&logoColor=white)
+![Power BI](https://img.shields.io/badge/Tool-Power%20BI-F2C811?logo=powerbi&logoColor=black)
 ![Category](https://img.shields.io/badge/Category-Data%20Analytics-blue)
 ![Dataset](https://img.shields.io/badge/Dataset-Olist%20Brazilian%20E--Commerce-orange)
 ![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
@@ -21,6 +23,8 @@
 - [Key Analysis](#-key-analysis)
 - [Key Insights](#-key-insights)
 - [Business Questions & Answers](#-business-questions--answers)
+- [SQL Analysis](#-sql-analysis)
+- [Power BI Dashboard](#-power-bi-dashboard)
 - [Business Recommendations](#-business-recommendations)
 - [Tools & Technologies](#️-tools--technologies)
 - [Interactive Features](#-interactive-features)
@@ -31,7 +35,7 @@
 
 ## 🔎 Overview
 
-This project analyzes the **Olist Brazilian E-Commerce dataset** using **Microsoft Excel** to evaluate sales performance, customer behavior, payment trends, and delivery efficiency. The dashboard is organized around three themes:
+This project analyzes the **Olist Brazilian E-Commerce dataset** using **SQL**, **Microsoft Excel**, and **Power BI** to evaluate sales performance, customer behavior, payment trends, and delivery efficiency. The workflow runs in three stages: **SQL** for querying and answering the core business questions, **Excel** for the interactive pivot-based dashboard, and **Power BI** for an additional visual report. The analysis is organized around three themes:
 
 | Theme | Focus |
 |-------|-------|
@@ -42,6 +46,8 @@ This project analyzes the **Olist Brazilian E-Commerce dataset** using **Microso
 ---
 
 ## 📊 Dashboard Preview
+
+### Excel Dashboard
 
 ![Olist E-Commerce Dashboard](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/blob/main/E-commerce%20analaysis.png?raw=true)
 
@@ -147,6 +153,115 @@ Monthly payment value and paid orders rose steadily from **late 2016** through *
 
 ---
 
+## 🗄️ SQL Analysis
+
+SQL was used to answer the five main KPI questions directly from the Olist tables. The queries below are written in **MySQL** syntax and use the standard Olist table names (`olist_orders_dataset`, `olist_order_payments_dataset`, `olist_order_reviews_dataset`, `olist_order_items_dataset`, `olist_products_dataset`, `olist_customers_dataset`).
+
+**1. Weekday vs Weekend payment statistics**
+
+```sql
+SELECT
+    CASE WHEN DAYOFWEEK(o.order_purchase_timestamp) IN (1, 7)
+         THEN 'Weekend' ELSE 'Weekday' END     AS day_type,
+    COUNT(DISTINCT o.order_id)                 AS total_orders,
+    ROUND(SUM(p.payment_value), 2)             AS total_payment_value,
+    ROUND(AVG(p.payment_value), 2)             AS avg_payment_value
+FROM olist_orders_dataset o
+JOIN olist_order_payments_dataset p ON o.order_id = p.order_id
+GROUP BY day_type;
+```
+
+**2. Number of orders with review score 5 and payment type as credit card**
+
+```sql
+SELECT COUNT(DISTINCT o.order_id) AS five_star_credit_card_orders
+FROM olist_orders_dataset o
+JOIN olist_order_payments_dataset p ON o.order_id = p.order_id
+JOIN olist_order_reviews_dataset  r ON o.order_id = r.order_id
+WHERE r.review_score = 5
+  AND p.payment_type = 'credit_card';
+```
+
+**3. Average delivery days for `pet_shop`**
+
+```sql
+SELECT ROUND(AVG(delivery_days), 2) AS avg_delivery_days_pet_shop
+FROM (
+    SELECT DISTINCT
+        o.order_id,
+        DATEDIFF(o.order_delivered_customer_date,
+                 o.order_purchase_timestamp) AS delivery_days
+    FROM olist_orders_dataset o
+    JOIN olist_order_items_dataset i ON o.order_id = i.order_id
+    JOIN olist_products_dataset    pr ON i.product_id = pr.product_id
+    WHERE pr.product_category_name = 'pet_shop'
+      AND o.order_delivered_customer_date IS NOT NULL
+) AS t;
+```
+
+**4. Average price and payment value for customers in São Paulo**
+
+```sql
+SELECT
+    (SELECT ROUND(AVG(i.price), 2)
+       FROM olist_order_items_dataset i
+       JOIN olist_orders_dataset    o ON i.order_id = o.order_id
+       JOIN olist_customers_dataset c ON o.customer_id = c.customer_id
+      WHERE c.customer_city = 'sao paulo')   AS avg_item_price,
+    (SELECT ROUND(AVG(p.payment_value), 2)
+       FROM olist_order_payments_dataset p
+       JOIN olist_orders_dataset    o ON p.order_id = o.order_id
+       JOIN olist_customers_dataset c ON o.customer_id = c.customer_id
+      WHERE c.customer_city = 'sao paulo')   AS avg_payment_value;
+```
+
+**5. Relationship between shipping days and review scores**
+
+```sql
+SELECT
+    r.review_score,
+    ROUND(AVG(DATEDIFF(o.order_delivered_customer_date,
+                       o.order_purchase_timestamp)), 2) AS avg_delivery_days,
+    COUNT(*)                                            AS review_records
+FROM olist_orders_dataset o
+JOIN olist_order_reviews_dataset r ON o.order_id = r.order_id
+WHERE o.order_delivered_customer_date IS NOT NULL
+GROUP BY r.review_score
+ORDER BY r.review_score;
+```
+
+---
+
+## 📉 Power BI Dashboard
+
+A **Power BI** report was also built on the same dataset to explore sales, customer, and delivery performance with interactive visuals and filters.
+
+<!-- Add your Power BI screenshot to the repo, then uncomment and fix the link below:
+![Power BI Dashboard](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/blob/main/YOUR-POWERBI-IMAGE.png?raw=true)
+-->
+
+**Sample DAX measures** (adjust table and column names to match your data model):
+
+```dax
+Total Payment Value = SUM ( olist_order_payments_dataset[payment_value] )
+
+Total Paid Orders = DISTINCTCOUNT ( olist_order_payments_dataset[order_id] )
+
+Average Review Score = AVERAGE ( olist_order_reviews_dataset[review_score] )
+
+Average Delivery Days =
+AVERAGEX (
+    olist_orders_dataset,
+    DATEDIFF (
+        olist_orders_dataset[order_purchase_timestamp],
+        olist_orders_dataset[order_delivered_customer_date],
+        DAY
+    )
+)
+```
+
+---
+
 ## 🚀 Business Recommendations
 
 - 🚚 **Improve delivery speed**: shorter delivery times directly lead to higher review scores. Focus on orders likely to take more than 13 days.
@@ -159,10 +274,12 @@ Monthly payment value and paid orders rose steadily from **late 2016** through *
 
 ## 🛠️ Tools & Technologies
 
+- **SQL (MySQL)**: joins, aggregations, subqueries, date functions
 - **Microsoft Excel**
 - **Pivot Tables**
 - **Pivot Charts**
 - **Slicers**
+- **Power BI**: data modeling and DAX measures
 - **Data Cleaning & Analysis**
 - **Data Visualization**
 
@@ -183,9 +300,9 @@ The dashboard includes slicers so you can filter every chart and KPI instantly:
 ## 🚀 How to Use
 
 1. Clone or download this repository.
-2. Open the Excel workbook in **Microsoft Excel**.
-3. Use the slicers on the right side of the dashboard to filter by year, payment type, category, order status, or state.
-4. Explore how the KPIs and charts update dynamically.
+2. Run the queries from the [SQL Analysis](#-sql-analysis) section on the Olist tables in your MySQL database.
+3. Open the Excel workbook in **Microsoft Excel** and use the slicers on the right side of the dashboard to filter by year, payment type, category, order status, or state.
+4. Open the **Power BI** report (`.pbix`) in Power BI Desktop to explore the interactive visuals.
 
 ---
 
@@ -194,7 +311,7 @@ The dashboard includes slicers so you can filter every chart and KPI instantly:
 | | |
 |---|---|
 | **Project** | Olist E-Commerce Analytics |
-| **Tool** | Microsoft Excel |
+| **Tools** | SQL, Microsoft Excel, Power BI |
 | **Category** | Data Analytics & Business Intelligence |
 | **Dataset** | Olist Brazilian E-Commerce Public Dataset |
 
