@@ -1,12 +1,13 @@
 <div align="center">
 
-# 🛒 Olist E-Commerce Sales & Customer Analytics
+# 🛒 Olist E-Commerce Sales & Customer Analytics 📊
 
-**End-to-end e-commerce analytics using SQL, Microsoft Excel, and Power BI to turn raw data into actionable business insights.**
+**✨ End-to-end e-commerce analytics using SQL, Power BI, and Microsoft Excel to turn raw data into actionable business insights ✨**
 
 ![SQL](https://img.shields.io/badge/Tool-SQL-4479A1?logo=mysql&logoColor=white)
-![Microsoft Excel](https://img.shields.io/badge/Tool-Microsoft%20Excel-217346?logo=microsoft-excel&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Tool-Power%20BI-F2C811?logo=powerbi&logoColor=black)
+![Microsoft Excel](https://img.shields.io/badge/Tool-Microsoft%20Excel-217346?logo=microsoft-excel&logoColor=white)
+![DAX](https://img.shields.io/badge/Language-DAX-F2C811?logo=powerbi&logoColor=black)
 ![Category](https://img.shields.io/badge/Category-Data%20Analytics-blue)
 ![Dataset](https://img.shields.io/badge/Dataset-Olist%20Brazilian%20E--Commerce-orange)
 ![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
@@ -17,25 +18,36 @@
 
 ## 📑 Table of Contents
 
-- [Overview](#-overview)
-- [Dashboard Preview](#-dashboard-preview)
-- [Key Performance Indicators](#-key-performance-indicators)
-- [Key Analysis](#-key-analysis)
-- [Key Insights](#-key-insights)
-- [Business Questions & Answers](#-business-questions--answers)
-- [SQL Analysis](#-sql-analysis)
-- [Power BI Dashboard](#-power-bi-dashboard)
-- [Business Recommendations](#-business-recommendations)
-- [Tools & Technologies](#️-tools--technologies)
-- [Interactive Features](#-interactive-features)
-- [How to Use](#-how-to-use)
-- [Project Details](#-project-details)
+- [🔎 Overview](#-overview)
+- [📉 Power BI Dashboard](#-power-bi-dashboard)
+- [🎯 Key Performance Indicators](#-key-performance-indicators)
+- [📊 Dashboard Visuals](#-dashboard-visuals)
+- [💡 Key Insights](#-key-insights)
+- [❓ Business Questions & Answers](#-business-questions--answers)
+- [🧩 Data Model](#-data-model)
+- [🧮 DAX Measures](#-dax-measures)
+- [🗄️ SQL Analysis](#️-sql-analysis)
+- [📗 Excel Dashboard](#-excel-dashboard)
+- [🚀 Business Recommendations](#-business-recommendations)
+- [🛠️ Tools & Technologies](#️-tools--technologies)
+- [▶️ How to Use](#️-how-to-use)
+- [📂 Project Details](#-project-details)
 
 ---
 
 ## 🔎 Overview
 
-This project analyzes the **Olist Brazilian E-Commerce dataset** using **SQL**, **Microsoft Excel**, and **Power BI** to evaluate sales performance, customer behavior, payment trends, and delivery efficiency. The workflow runs in three stages: **SQL** for querying and answering the core business questions, **Excel** for the interactive pivot-based dashboard, and **Power BI** for an additional visual report. The analysis is organized around three themes:
+This project analyzes the **🇧🇷 Olist Brazilian E-Commerce dataset** to evaluate sales performance, customer behavior, payment trends, and delivery efficiency.
+
+**🔄 Workflow**
+
+| Step | Tool | Purpose |
+|:----:|------|---------|
+| 1️⃣ | 🗄️ **SQL** | Query the raw tables and answer the core business questions |
+| 2️⃣ | 📉 **Power BI** | Main interactive report with a data model, DAX measures, and filterable visuals |
+| 3️⃣ | 📗 **Excel** | Pivot-based dashboard for lightweight exploration |
+
+**🧭 Analysis Themes**
 
 | Theme | Focus |
 |-------|-------|
@@ -45,119 +57,163 @@ This project analyzes the **Olist Brazilian E-Commerce dataset** using **SQL**, 
 
 ---
 
-## 📊 Dashboard Preview
+## 📉 Power BI Dashboard
 
-### Excel Dashboard
+![Olist Power BI Dashboard](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/blob/main/powerbi-dashboard.png?raw=true)
 
-![Olist E-Commerce Dashboard](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/blob/main/E-commerce%20analaysis.png?raw=true)
+### 📥 Download the Interactive Power BI Dashboard
+
+[![Download .pbix](https://img.shields.io/badge/⬇️%20Download-Dashboard%20(.pbix)-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/releases/download/v1.0/E-commerce.analysis.pbix)
+[![Release Details](https://img.shields.io/badge/🔖%20View-Release%20Details-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/releases/tag/v1.0)
+
+- ⬇️ [**Download Olist E-Commerce Analytics Dashboard (.pbix)**](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/releases/download/v1.0/E-commerce.analysis.pbix)
+- 🔖 [**View Release Details**](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/releases/tag/v1.0)
+
+> 💡 Open the `.pbix` file in **Power BI Desktop** to explore the interactive report.
+
+> 📅 **Date range covered:** 15 Sep 2016 → 29 Aug 2018
+>
+> 🎛️ **Slicers:** 🏷️ Product Category · 🗓️ Month · 💳 Payment Type · 📆 Year · 📦 Order Status · ⏳ Order Date Range
 
 ---
 
 ## 🎯 Key Performance Indicators
 
-| KPI | Value |
-|-----|-------|
-| 💰 Total Payment Value | **R$ 16.0M** |
-| 🧾 Total Paid Orders | **99.44K** |
-| 👥 Total Customers | **96,096** |
-| 🏷️ Total Item Sales | **R$ 13.6M** |
-| ⭐ Average Review Score | **4.09** |
-| 💳 5-Star Credit Card Orders | **43,981** |
-| 🚚 Average Delivery Days | **11.37** |
+| | KPI | Value |
+|:-:|-----|-------|
+| 🚚 | Avg Delivery Days | **11.31 days** |
+| 📦 | Avg Product Price | **R$ 106.87** |
+| 💳 | Avg Payment Value | **R$ 134.30** |
+| 👥 | Total Customers | **96K** |
+| 🛒 | Total Orders | **96K** |
+| 💰 | Total Revenue | **R$ 15.42M** |
 
 ---
 
-## 📈 Key Analysis
+## 📊 Dashboard Visuals
 
-1. **Weekday vs Weekend Orders**: order distribution across the week
-2. **São Paulo Average Item Price vs Payment Value**: price and payment comparison for the top city
-3. **Top 5 Product Categories by Sales**: best-performing categories
-4. **Payment Type Distribution**: customer payment preferences
-5. **Delivery Days vs Review Scores**: how delivery speed affects satisfaction
-6. **Monthly Payment Value & Paid Orders Trend**: growth over time
+| | Visual | What it shows |
+|:-:|--------|---------------|
+| 📅 | **Weekday vs Weekend Sales** (pie) | Weekdays: R$ 11.91M (77.21%) · Weekends: R$ 3.51M (22.79%) |
+| ⭐ | **5-Star Orders by Payment Method** (column) | 💳 Credit card ~5.1K · 🧾 Boleto ~1.2K · 🎟️ Voucher ~0.2K · 🏧 Debit card ~0.2K |
+| 📍 | **São Paulo Spending Analysis** (bar) | Avg payment value R$ 134 vs avg product price R$ 107 |
+| 🐾 | **Pet Shop Delivery Performance** (gauge) | Average delivery days, scale 0 → 22.63 |
+| 📈 | **Delivery Time vs Customer Satisfaction** (line) | Average review score by shipping days |
+| 📦 | **Order Status Distribution** (bar) | Delivered orders dominate; canceled orders are negligible |
+| 💹 | **Total Payment Value by Year** (line) | Payment value trend from late 2016 to 2018 |
 
 ---
 
 ## 💡 Key Insights
 
-- 📅 **Weekdays drive demand**: 77% of orders are placed on weekdays vs 23% on weekends.
-- 💳 **Credit cards dominate payments**: about R$ 12.54M, far ahead of boleto (R$ 2.87M), voucher (R$ 379K), and debit card (R$ 218K).
-- 🏆 **Health & Beauty leads sales** at R$ 1.3M, followed by Watches & Gifts (R$ 1.2M) and Bed, Bath & Table (R$ 1.0M).
-- ⭐ **Customers are largely satisfied**, with an average review score of 4.09 and 5-star reviews as the largest group.
-- 🚚 **Faster delivery means better reviews**: average delivery time falls from ~20.9 days for 1-star orders to ~10.2 days for 5-star orders.
-- 📉 **Steady growth over time**: monthly payment value and order volume climb from late 2016 through 2018. The sharp drop at the end of the timeline reflects the end of the dataset's coverage.
+- 📅 **Weekdays drive demand**: about **77%** of sales value comes from weekdays vs **23%** from weekends.
+- 💳 **Credit cards dominate** the 5-star orders, well ahead of boleto, voucher, and debit card.
+- 📍 **São Paulo customers pay more than the product price** (R$ 134 vs R$ 107), likely reflecting shipping and other charges.
+- 🚚 **Faster delivery = better reviews** ⭐: the average review score is highest (about **4.4**) for very short shipping times and falls steadily toward **1** as shipping days increase.
+- ⚠️ **Beyond ~50 days** the satisfaction line becomes erratic because very few orders take that long.
+- ✅ **Almost all orders are delivered**; canceled orders are a tiny fraction.
+- 📈 **Steady growth over time**: payment value climbs from early 2017 through 2018, with notable spikes (around R$ 120K and R$ 153K).
+- 📉 The drop at the very end of the timeline reflects the end of the dataset's coverage.
 
 ---
 
 ## ❓ Business Questions & Answers
 
-### 🎯 Main KPI Questions
+### 1️⃣ 📅 Weekday vs Weekend payment statistics
+✅ Weekdays account for **R$ 11.91M (77.21%)** and weekends **R$ 3.51M (22.79%)**.
 
-**1. Weekday vs Weekend (`order_purchase_timestamp`): payment statistics**
-Orders are heavily weighted toward the working week: **77% of orders are placed on weekdays** and **23% on weekends**. Marketing and promotions are best timed around weekdays, while weekend-only offers could help lift the smaller share.
+### 2️⃣ ⭐💳 Orders with review score 5 and payment type credit card
+✅ Credit card is the largest group among 5-star orders (about **5.1K** in the chart).
 
-**2. Number of orders with review score 5 and payment type as credit card**
-**43,981 orders** received a 5-star review and were paid by credit card.
+> ⚠️ `[verify against your SQL result before publishing]`
 
-**3. Average number of days taken for `order_delivered_customer_date` for `pet_shop`**
-**`[add value]` days** for the *pet_shop* category (see the Category slicer in the dashboard). For comparison, the overall average delivery time is **11.37 days**.
+### 3️⃣ 🐾 Average delivery days for `pet_shop`
+👉 **`[add value]` days**. Select *pet_shop* in the Product Category slicer to read it.
 
-**4. Average price and payment values from customers of São Paulo city**
+> ℹ️ For comparison, the overall average is **11.31 days**.
 
-| Metric | Value |
-|--------|-------|
-| Average Item Price | **R$ 107.53** |
-| Average Payment Value | **R$ 135.83** |
-| Payment Total per Order | **R$ 141.79** |
+### 4️⃣ 📍 Average price and payment value for São Paulo customers
 
-The gap between item price and payment value likely reflects shipping and other charges on top of the product price.
+| | Metric | Value |
+|:-:|--------|-------|
+| 🏷️ | Avg Product Price | **R$ 107** |
+| 💳 | Avg Payment Value | **R$ 134** |
 
-**5. Relationship between shipping days (`order_delivered_customer_date` − `order_purchase_timestamp`) vs review scores**
-There is a clear **negative relationship**: the longer the delivery, the lower the review score.
-
-| Review Score | Avg Delivery Days | Review Records |
-|:-----------:|:-----------------:|:--------------:|
-| ⭐ 1 | 20.85 | 11,424 |
-| ⭐⭐ 2 | 16.19 | 3,151 |
-| ⭐⭐⭐ 3 | 13.80 | 8,179 |
-| ⭐⭐⭐⭐ 4 | 11.85 | 19,142 |
-| ⭐⭐⭐⭐⭐ 5 | 10.22 | 57,328 |
-
-Customers who gave 1 star waited about **twice as long** as those who gave 5 stars.
+### 5️⃣ 🚚⭐ Shipping days vs review scores
+📉 There is a clear **negative relationship**: the longer the delivery, the lower the review score. The line chart shows the average score dropping from about **4.4** to about **1** as shipping days increase.
 
 ---
 
-### 📌 Additional Business Questions
+## 🧩 Data Model
 
-**How big is the business?**
-**R$ 16.0M** in total payment value from **99.44K paid orders** and **96,096 customers**. Item sales alone account for **R$ 13.6M**.
+| | Table | Role | Key Relationships |
+|:-:|-------|------|-------------------|
+| 🧾 | `olist_orders_dataset` | Fact (orders) | `order_id`, `customer_id` |
+| 📦 | `olist_order_items_dataset` | Fact (items) | `order_id`, `product_id` |
+| 💳 | `olist_order_payments_dataset` | Fact (payments) | `order_id` |
+| ⭐ | `olist_order_reviews_dataset` | Fact (reviews) | `order_id` |
+| 👥 | `olist_customers_dataset` | Dimension | `customer_id` |
+| 🏷️ | `olist_products_dataset` | Dimension | `product_id` |
+| 🌐 | `product_category_name_translation` | Dimension | `product_category_name` |
 
-**Which payment method do customers prefer?**
-**Credit card**, with about **R$ 12.54M** (roughly **78%** of total payment value). Boleto follows at R$ 2.87M, then voucher (R$ 379K) and debit card (R$ 218K).
+> 💡 **Tip:** use one-to-many relationships with single-direction filtering.
 
-**Which product categories generate the most sales?**
+---
 
-| Rank | Category | Sales |
-|------|----------|-------|
-| 1 | Health & Beauty | R$ 1.3M |
-| 2 | Watches & Gifts | R$ 1.2M |
-| 3 | Bed, Bath & Table | R$ 1.0M |
-| 4 | Sports & Leisure | R$ 1.0M |
-| 5 | Computers & Accessories | R$ 0.9M |
+## 🧮 DAX Measures
 
-**How satisfied are customers?**
-The average review score is **4.09 / 5**. About **58%** of reviews are 5-star, while 1 and 2-star reviews make up roughly **15%**.
+> 🔧 Adjust table and column names to match your data model.
 
-**How has the business grown over time?**
-Monthly payment value and paid orders rose steadily from **late 2016** through **2018**, peaking in the second half of 2017 and staying high through mid-2018. The sharp drop at the end of the timeline reflects the end of the dataset's coverage.
+```dax
+Total Revenue = SUM ( olist_order_payments_dataset[payment_value] )
+
+Total Orders = DISTINCTCOUNT ( olist_orders_dataset[order_id] )
+
+Total Customers = DISTINCTCOUNT ( olist_customers_dataset[customer_unique_id] )
+
+Avg Product Price = AVERAGE ( olist_order_items_dataset[price] )
+
+Avg Payment Value = AVERAGE ( olist_order_payments_dataset[payment_value] )
+
+Avg Delivery Days =
+AVERAGEX (
+    FILTER (
+        olist_orders_dataset,
+        NOT ISBLANK ( olist_orders_dataset[order_delivered_customer_date] )
+    ),
+    DATEDIFF (
+        olist_orders_dataset[order_purchase_timestamp],
+        olist_orders_dataset[order_delivered_customer_date],
+        DAY
+    )
+)
+
+Weekend Sales =
+CALCULATE (
+    [Total Revenue],
+    WEEKDAY ( olist_orders_dataset[order_purchase_timestamp], 2 ) >= 6
+)
+
+Weekday Sales =
+CALCULATE (
+    [Total Revenue],
+    WEEKDAY ( olist_orders_dataset[order_purchase_timestamp], 2 ) <= 5
+)
+
+5-Star Orders =
+CALCULATE (
+    DISTINCTCOUNT ( olist_orders_dataset[order_id] ),
+    olist_order_reviews_dataset[review_score] = 5
+)
+```
 
 ---
 
 ## 🗄️ SQL Analysis
 
-SQL was used to answer the five main KPI questions directly from the Olist tables. The queries below are written in **MySQL** syntax and use the standard Olist table names (`olist_orders_dataset`, `olist_order_payments_dataset`, `olist_order_reviews_dataset`, `olist_order_items_dataset`, `olist_products_dataset`, `olist_customers_dataset`).
+SQL (**MySQL**) was used to answer the five main KPI questions directly from the Olist tables.
 
-**1. Weekday vs Weekend payment statistics**
+**1️⃣ 📅 Weekday vs Weekend payment statistics**
 
 ```sql
 SELECT
@@ -171,7 +227,7 @@ JOIN olist_order_payments_dataset p ON o.order_id = p.order_id
 GROUP BY day_type;
 ```
 
-**2. Number of orders with review score 5 and payment type as credit card**
+**2️⃣ ⭐💳 Orders with review score 5 and payment type credit card**
 
 ```sql
 SELECT COUNT(DISTINCT o.order_id) AS five_star_credit_card_orders
@@ -182,7 +238,7 @@ WHERE r.review_score = 5
   AND p.payment_type = 'credit_card';
 ```
 
-**3. Average delivery days for `pet_shop`**
+**3️⃣ 🐾 Average delivery days for `pet_shop`**
 
 ```sql
 SELECT ROUND(AVG(delivery_days), 2) AS avg_delivery_days_pet_shop
@@ -199,7 +255,7 @@ FROM (
 ) AS t;
 ```
 
-**4. Average price and payment value for customers in São Paulo**
+**4️⃣ 📍 Average price and payment value for customers in São Paulo**
 
 ```sql
 SELECT
@@ -215,7 +271,7 @@ SELECT
       WHERE c.customer_city = 'sao paulo')   AS avg_payment_value;
 ```
 
-**5. Relationship between shipping days and review scores**
+**5️⃣ 🚚⭐ Relationship between shipping days and review scores**
 
 ```sql
 SELECT
@@ -232,95 +288,61 @@ ORDER BY r.review_score;
 
 ---
 
-## 📉 Power BI Dashboard
+## 📗 Excel Dashboard
 
-A **Power BI** report was also built on the same dataset to explore sales, customer, and delivery performance with interactive visuals and filters.
+A pivot-based Excel version of the dashboard is also included 🧮.
 
-<!-- Add your Power BI screenshot to the repo, then uncomment and fix the link below:
-![Power BI Dashboard](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/blob/main/YOUR-POWERBI-IMAGE.png?raw=true)
--->
-
-**Sample DAX measures** (adjust table and column names to match your data model):
-
-```dax
-Total Payment Value = SUM ( olist_order_payments_dataset[payment_value] )
-
-Total Paid Orders = DISTINCTCOUNT ( olist_order_payments_dataset[order_id] )
-
-Average Review Score = AVERAGE ( olist_order_reviews_dataset[review_score] )
-
-Average Delivery Days =
-AVERAGEX (
-    olist_orders_dataset,
-    DATEDIFF (
-        olist_orders_dataset[order_purchase_timestamp],
-        olist_orders_dataset[order_delivered_customer_date],
-        DAY
-    )
-)
-```
+![Olist E-Commerce Dashboard](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/blob/main/E-commerce%20analaysis.png?raw=true)
 
 ---
 
 ## 🚀 Business Recommendations
 
-- 🚚 **Improve delivery speed**: shorter delivery times directly lead to higher review scores. Focus on orders likely to take more than 13 days.
-- 📅 **Run weekend campaigns**: only 23% of orders come on weekends, so there is room to grow with weekend-only offers.
-- 💳 **Promote credit card offers**: since credit card is the preferred method, instalment plans and card cashback can lift conversions.
-- 🏆 **Invest in top categories**: prioritize inventory and advertising for Health & Beauty, Watches & Gifts, and Bed, Bath & Table.
-- 🔁 **Increase alternate payment usage**: boleto and voucher are underused compared to credit card, so targeted incentives could widen the customer base.
+- 🚚 **Improve delivery speed**: shorter delivery times directly lead to higher review scores ⭐.
+- 📅 **Run weekend campaigns**: only about 23% of sales come on weekends, so there is room to grow with weekend-only offers 🎉.
+- 💳 **Promote credit card offers**: since credit card is the preferred method, instalment plans and cashback can lift conversions 💸.
+- 🔁 **Increase alternate payment usage**: boleto 🧾, voucher 🎟️, and debit card 🏧 are underused, so targeted incentives could widen the customer base.
+- 📍 **Review São Paulo pricing and shipping**: customers there pay noticeably more than the product price, so check whether shipping costs are hurting conversion 🔍.
 
 ---
 
 ## 🛠️ Tools & Technologies
 
-- **SQL (MySQL)**: joins, aggregations, subqueries, date functions
-- **Microsoft Excel**
-- **Pivot Tables**
-- **Pivot Charts**
-- **Slicers**
-- **Power BI**: data modeling and DAX measures
-- **Data Cleaning & Analysis**
-- **Data Visualization**
+| | Tool | Used for |
+|:-:|------|----------|
+| 🗄️ | **SQL (MySQL)** | Joins, aggregations, subqueries, date functions |
+| 📉 | **Power BI** | Data modeling, DAX measures, interactive visuals, slicers |
+| 📗 | **Microsoft Excel** | Pivot tables, pivot charts, slicers |
+| 🧹 | **Data Cleaning & Analysis** | Preparing and validating the data |
+| 🎨 | **Data Visualization** | Turning numbers into clear stories |
 
 ---
 
-## 🎛️ Interactive Features
+## ▶️ How to Use
 
-The dashboard includes slicers so you can filter every chart and KPI instantly:
-
-- 📆 **Year**
-- 💳 **Payment type**
-- 🗂️ **Product category (English)**
-- 📦 **Order status**
-- 🌎 **Customer state**
-
----
-
-## 🚀 How to Use
-
-1. Clone or download this repository.
-2. Run the queries from the [SQL Analysis](#-sql-analysis) section on the Olist tables in your MySQL database.
-3. Open the Excel workbook in **Microsoft Excel** and use the slicers on the right side of the dashboard to filter by year, payment type, category, order status, or state.
-4. Open the **Power BI** report (`.pbix`) in Power BI Desktop to explore the interactive visuals.
+1. 📥 Clone or download this repository.
+2. 📉 [Download the **Power BI** report (`.pbix`)](https://github.com/rankhambeavantika-source/Olist-Ecommerce-Analytics/releases/download/v1.0/E-commerce.analysis.pbix) and open it in **Power BI Desktop**. If prompted, point the data source to your local copy of the Olist CSV files and click **Refresh** 🔄.
+3. 🎛️ Use the slicers (Product Category, Month, Payment Type, Year, Order Status) and the date range selector to filter every visual.
+4. 🗄️ *(Optional)* Run the [SQL queries](#️-sql-analysis) on your MySQL database to verify the numbers.
+5. 📗 *(Optional)* Open the Excel workbook and use its slicers to explore the pivot dashboard.
 
 ---
 
 ## 📂 Project Details
 
-| | |
-|---|---|
-| **Project** | Olist E-Commerce Analytics |
-| **Tools** | SQL, Microsoft Excel, Power BI |
-| **Category** | Data Analytics & Business Intelligence |
-| **Dataset** | Olist Brazilian E-Commerce Public Dataset |
-
-This project demonstrates how Excel can be used to transform raw e-commerce data into meaningful business insights through interactive dashboards and clear visualizations.
+| | | |
+|:-:|---|---|
+| 📌 | **Project** | Olist E-Commerce Analytics |
+| 🛠️ | **Tools** | SQL, Power BI, Microsoft Excel |
+| 🏷️ | **Category** | Data Analytics & Business Intelligence |
+| 🗃️ | **Dataset** | Olist Brazilian E-Commerce Public Dataset |
 
 ---
 
 <div align="center">
 
-⭐ If you found this project useful, consider giving it a star!
+⭐ **If you found this project useful, consider giving it a star!** ⭐
+
+Made with ❤️ using SQL · Power BI · Excel
 
 </div>
